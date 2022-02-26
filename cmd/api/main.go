@@ -40,7 +40,6 @@ func main() {
 	logger := log.New(os.Stdout, "", log.Ldate|log.Ltime)
 
 	// Declare an instance of the application struct, containing, the config struct and the logger
-
 	app := &application{
 		config: cfg,
 		logger: logger,
