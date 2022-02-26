@@ -9,6 +9,10 @@ import (
 	"github.com/julienschmidt/httprouter"
 )
 
+// define an envelop type
+
+type envelop map[string]interface{}
+
 func (app *application) readIDParam(r *http.Request) (int64, error) {
 
 	params := httprouter.ParamsFromContext(r.Context())
@@ -22,7 +26,7 @@ func (app *application) readIDParam(r *http.Request) (int64, error) {
 
 }
 
-func (app *application) writeJSON(w http.ResponseWriter, status int, data interface{}, headers http.Header) error {
+func (app *application) writeJSON(w http.ResponseWriter, status int, data envelop, headers http.Header) error {
 
 	// encode the data to JSON, returning the error if there was one
 	js, err := json.Marshal(data)
