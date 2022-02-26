@@ -1,15 +1,30 @@
 package main
 
 import (
-	"fmt"
+	"encoding/json"
 	"net/http"
 )
 
 // declare a handler which writes a plain:text response with information about the application status, operating environment and version
 func (app *application) healthcheckHandler(w http.ResponseWriter, r *http.Request) {
 
-	js := `{"status": "available", "environment": %q, "version": %q}`
-	js = fmt.Sprintf(js, app.config.env, version)
+	data := map[string]string{
+		"status":      "available",
+		"environment": app.config.env,
+		"version":     version,
+	}
+
+	// pass the map tp the Marshal() function. this returns a []byte slice
+	js, err := json.Marshal(data)
+
+	if err != nil {
+		app.logger.Println(err)
+		http.Error(w, "The server encountered a problem and could not process your request", http.StatusInternalServerError)
+		return
+	}
+
+	// append a newline to the JSON. this is just a small nicely to make it easier to view in the terminal applications
+	js = append(js, '\n')
 
 	w.Header().Set("Content-Type", "application/json")
 	// Write the JSON as the HTTP response body
